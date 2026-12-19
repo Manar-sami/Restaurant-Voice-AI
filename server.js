@@ -13,7 +13,12 @@ const bcrypt = require('bcrypt');
 const { OAuth2Client } = require('google-auth-library');
 const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 const crypto = require('crypto');
-
+console.log('Cloudinary Config:', {
+  cloudName: process.env.CLOUDINARY_CLOUD_NAME?.trim(),
+  apiKeyExists: !!process.env.CLOUDINARY_API_KEY?.trim(),
+  secretExists: !!process.env.CLOUDINARY_API_SECRET?.trim(),
+  secretLength: process.env.CLOUDINARY_API_SECRET?.trim().length
+});
 const { supportRAG, voiceRAG, embed, getEmbedStats, semanticCache } = require('./rag');
 const { registerVoiceRoutes } = require('./voice-assistant');
 const { registerSupportRoutes } = require('./support-chatbot');
@@ -30,6 +35,50 @@ const DB_NAME = process.env.DB_NAME || 'restaurant_voice_ai';
 
 const UPLOADS_DIR = path.join(__dirname, 'uploads');
 if (!fs.existsSync(UPLOADS_DIR)) fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+
+async function uploadToCloudinary(filePath) {
+  const cloudName = process.env.CLOUDINARY_CLOUD_NAME?.trim();
+const apiKey = process.env.CLOUDINARY_API_KEY?.trim();
+const apiSecret = process.env.CLOUDINARY_API_SECRET?.trim();
+
+  if (!cloudName || !apiKey || !apiSecret) {
+    throw new Error('Cloudinary credentials are missing');
+  }
+
+  const timestamp = Math.floor(Date.now() / 1000);
+  const folder = 'restaurant-voice-ai';
+
+  const signatureString = `folder=${folder}&timestamp=${timestamp}`;
+
+ const signature = crypto
+  .createHash('sha1')
+  .update(signatureString + apiSecret)
+  .digest('hex');
+  const fileBuffer = fs.readFileSync(filePath);
+  const formData = new FormData();
+
+  formData.append('file', new Blob([fileBuffer]), path.basename(filePath));
+  formData.append('api_key', apiKey);
+  formData.append('timestamp', String(timestamp));
+  formData.append('folder', folder);
+  formData.append('signature', signature);
+
+  const response = await fetch(
+    `https://api.cloudinary.com/v1_1/${cloudName}/image/upload`,
+    {
+      method: 'POST',
+      body: formData
+    }
+  );
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.error?.message || 'Cloudinary upload failed');
+  }
+
+  return result.secure_url;
+}
 
 // ============================================================
 // 2) Static routes
@@ -1332,9 +1381,21 @@ app.delete('/api/menu/:id', requireAdmin, async (req, res) => {
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
-app.post('/api/upload', requireAdmin, upload.single('image'), (req, res) => {
-  if (!req.file) return res.status(400).json({ error: 'ما في صورة' });
-  res.json({ url: '/uploads/' + req.file.filename });
+
+app.post('/api/upload', requireAdmin, upload.single('image'), async (req, res) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({ error: 'ما في صورة' });
+    }
+
+    const imageUrl = await uploadToCloudinary(req.file.path);
+
+    res.json({ url: imageUrl });
+
+  } catch (error) {
+    console.error('Cloudinary Error:', error);
+    res.status(500).json({ error: 'فشل رفع الصورة' });
+  }
 });
 
 app.post('/api/upload/scan', requireAdmin, upload.single('image'), async (req, res) => {
