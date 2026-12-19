@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>مطعم الشام — تسجيل الدخول</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="icon" type="image/png" href="./images/alshaam.png">
+  <link rel="stylesheet" href="../css/login.css" />
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+  />
+</head>
+
+<body>
+
+
+  <div id="header"></div>
+
+  <main>
+    <section class="auth-section">
+      <div class="auth-container">
+
+       
+        <div class="auth-card form-side">
+
+          <div class="concierge-tag">
+            <i class="fa-solid fa-bell-concierge"></i>
+            <span>الكونسيرج حاضر لخدمتك</span>
+          </div>
+
+          <div class="form-header">
+            <span class="sub-title">بوابة الأعضاء والزوار</span>
+            <h2 class="main-title">مرحباً بكم مجدداً</h2>
+            <p>سجّل دخولك لمتابعة تجربة الطهي الفاخرة وإدارة حجوزاتك الخاصة</p>
+          </div>
+
+        
+
+         
+         
+          <form class="auth-form" id="loginForm">
+
+            
+         <div class="input-group">
+  <label for="phoneInput">رقم الهاتف</label>
+
+  <div class="phone-input-wrapper">
+    <input
+      type="tel"
+      id="phoneInput"
+      name="phone"
+      placeholder="0567000000"
+      dir="ltr"
+      class="phone-input"
+      autocomplete="tel"
+      inputmode="numeric"
+      maxlength="10"
+      required
+      aria-describedby="phoneError"
+    />
+  </div>
+
+  <small class="field-error" id="phoneError"></small>
+</div>
+         
+           <div class="input-group">
+  <label for="passwordInput">كلمة المرور</label>
+
+  <div class="password-input-wrapper">
+    <input
+      type="password"
+      id="passwordInput"
+      name="password"
+      placeholder="أدخلي كلمة المرور"
+      autocomplete="current-password"
+      minlength="8"
+      required
+      aria-describedby="passwordError"
+    />
+
+    <i
+      class="fa-regular fa-eye toggle-password"
+      id="togglePassword"
+      role="button"
+      tabindex="0"
+      aria-label="إظهار كلمة المرور"
+    ></i>
+  </div>
+
+  <small class="field-error" id="passwordError"></small>
+</div>
+
+            <!-- Remember Me -->
+            <div class="form-options">
+              <label class="remember-me">
+                <input
+                  type="checkbox"
+                  id="rememberMe"
+                  name="rememberMe"
+                />
+
+                <span class="checkmark"></span>
+
+                تذكرني على هذا الجهاز
+              </label>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="btn-submit">
+              دخول إلى تجربة الشام
+              <i class="fa-solid fa-arrow-left"></i>
+            </button>
+
+            <!-- Social Login -->
+            <div class="divider">
+              <span>أو عبر المنصات الموثوقة</span>
+            </div>
+
+            <div class="social-login">
+
+              <button type="button" class="social-btn">
+                <i class="fa-brands fa-apple"></i>
+                Apple ID
+              </button>
+
+<div id="googleLogin"></div>
+
+            </div>
+         
+<div class="register-link">
+  <span>ليس لديك حساب؟</span>
+  <a href="/register">إنشاء حساب جديد</a>
+</div>
+
+           
+            <div class="voice-id-notice">
+
+              <div class="notice-icon">
+                <i class="fa-solid fa-bullhorn"></i>
+              </div>
+
+              <div class="notice-text">
+                <strong>خاصية التعرف الصوتي (Voice ID)</strong>
+
+                <span>
+                  متاحة عند دعم وتفعيل البصمة الصوتية.
+                </span>
+              </div>
+
+            </div>
+
+            
+            <div class="form-footer">
+
+              <span>
+                بحاجة إلى مساعدة؟
+                <a href="#">تواصل معنا</a>
+              </span>
+
+              <span class="security-note">
+                <i class="fa-solid fa-shield-halved"></i>
+                بياناتك محمية ويتم التحقق منها بأمان
+              </span>
+
+            </div>
+
+          </form>
+        </div>
+
+       
+        <div class="auth-card info-side">
+
+          <div class="info-overlay"></div>
+
+          <div class="info-content">
+
+           <div>
+               <div class="vip-badge">
+              <i class="fa-solid fa-crown"></i>
+              بوابة الضيافة
+            </div>
+
+            <h1 class="info-title">
+              أهلاً بكم في مجتمع الشام
+            </h1>
+
+            <p class="info-desc">
+              عيشوا تجربة المطبخ الشامي الأصيل،
+              واكتشفوا أطباقنا، واطلبوا وجباتكم بسهولة
+              من خلال الموقع أو المساعد الصوتي.
+            </p>
+           </div>
+
+            <div class="features-box">
+
+              <div class="feature-item">
+
+                <div class="feature-icon">
+                  <i class="fa-solid fa-microphone"></i>
+                </div>
+
+                <div class="feature-text">
+                  <h3>الطلب الصوتي الذكي</h3>
+
+                  <p>
+                    اطلب وجبتك باستخدام صوتك عبر المساعد
+                    الصوتي في الموقع.
+                  </p>
+                </div>
+
+              </div>
+
+              <div class="feature-item">
+
+                <div class="feature-icon">
+                  <i class="fa-solid fa-utensils"></i>
+                </div>
+
+                <div class="feature-text">
+                  <h3>أطباق شامية أصيلة</h3>
+
+                  <p>
+                    اكتشف قائمة الطعام واستمتع بنكهات
+                    المطبخ الشامي.
+                  </p>
+                </div>
+
+              </div>
+
+              <div class="feature-item">
+
+                <div class="feature-icon">
+                  <i class="fa-solid fa-cart-shopping"></i>
+                </div>
+
+                <div class="feature-text">
+                  <h3>تجربة طلب سهلة</h3>
+
+                  <p>
+                    جهّز طلبك بسهولة، وسنربط حسابك
+                    بسلتك عند تجهيز ميزة السلة.
+                  </p>
+                </div>
+
+              </div>
+
+            </div>
+
+            <div class="info-footer">
+              <span>مطعم الشام</span>
+
+              <span>
+                <i class="fa-solid fa-lock"></i>
+                تجربة آمنة
+              </span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+ 
+  <div id="footer"></div>
+
+  <!-- JavaScript -->
+  <script src="../js/partials.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="../js/login.js"></script>
+
+</body>
+</html>

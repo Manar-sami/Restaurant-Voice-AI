@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مطعم الشام — قائمة الطعام</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="./images/alshaam.png">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <link rel="stylesheet" href="../css/menu.css">
+</head>
+<body>
+
+   <div id="header"></div>
+
+    
+
+  <main>
+
+        
+       
+<section class="menu-hero">
+    <div class="menu-hero-overlay"></div>
+
+    <div class="menu-hero-content">
+
+        <span class="menu-hero-subtitle">
+            <span class="subtitle-line"></span>
+            أصالة المطبخ الشامي
+            <span class="subtitle-line"></span>
+        </span>
+
+        <h1>
+            اكتشفوا نكهات
+            <span>المطبخ الشامي</span>
+        </h1>
+
+        <p>
+            من عبق التراث الشامي إلى مائدتكم،
+            نقدم لكم أشهى الأطباق المحضّرة بحب
+            وبمكونات طازجة لتعيشوا تجربة لا تُنسى.
+        </p>
+
+        <a href="#menuSection" class="menu-hero-button">
+            <span>استكشف قائمة الطعام</span>
+            <i class="fa-solid fa-arrow-left"></i>
+        </a>
+
+        <div class="menu-hero-decoration">
+            <span></span>
+            <i class="fa-solid fa-utensils"></i>
+            <span></span>
+        </div>
+
+    </div>
+</section>
+
+
+     
+        <section class="menu-section" id="menuSection">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-subtitle">تذوّق الفرق</span>
+                    <h2>اكتشف قائمتنا</h2>
+                </div>
+
+                <span id="itemsCount">0 طبق</span>
+            </div>
+
+
+        
+            <div class="menu-tools">
+
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="search"
+                        id="menuSearch"
+                        placeholder="ابحث عن وجبتك المفضلة..."
+                    >
+
+                    <button id="clearSearch" type="button" hidden>
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <div class="sort-box">
+                    <label for="menuSort">ترتيب حسب:</label>
+
+                    <select id="menuSort">
+                        <option value="default">الترتيب الافتراضي</option>
+                        <option value="low">السعر: الأقل أولاً</option>
+                        <option value="high">السعر: الأعلى أولاً</option>
+                        <option value="name">الاسم</option>
+                    </select>
+                </div>
+
+            </div>
+
+
+          
+            <div class="categories-container" id="categoryList">
+                <button class="category-btn active" data-category="all">
+                    كل الأطباق
+                </button>
+            </div>
+
+
+           <div class="menu-grid" id="menuGrid">
+    <div class="loading-message">
+        <i class="fa-solid fa-spinner fa-spin"></i>
+        <p>جاري تحميل قائمة الطعام...</p>
+    </div>
+</div>
+
+<div class="pagination" id="pagination"></div>
+
+        </section>
+
+    </main>
+
+ 
+    <div class="dish-modal" id="dishModal">
+
+        <div class="modal-overlay" data-close-modal></div>
+
+        <div class="modal-content">
+
+            <button class="modal-close" type="button" data-close-modal>
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="modal-image">
+                <img id="modalImage" src="" alt="">
+            </div>
+
+            <div class="modal-info">
+
+                <span id="modalCategory" class="modal-category"></span>
+
+                <h2 id="modalName"></h2>
+
+                <p id="modalDescription"></p>
+
+                <!-- Variants -->
+                <div id="variantSection" class="option-section" hidden>
+                    <h3>اختر الحجم أو النوع</h3>
+                    <div id="variantOptions"></div>
+                </div>
+
+                
+                <div id="modifierSection" class="option-section" hidden>
+                    <h3>الإضافات</h3>
+                    <div id="modifierOptions"></div>
+                </div>
+
+               
+                <p id="modalAllergens" class="allergens"></p>
+
+                <div class="modal-footer">
+
+                    <div class="modal-price">
+                        <span>السعر الإجمالي</span>
+                        <strong id="modalPrice">0 شيكل</strong>
+                    </div>
+
+                    <button id="modalAddButton" class="add-cart-btn">
+                        <i class="fa-solid fa-cart-plus"></i>
+                        أضف للسلة
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <div id="menuToast" class="menu-toast"></div>
+
+  <div id="footer"></div>
+  
+<script src="./../js/partials.js"></script>
+
+    <script src="../js/menu-page.js" defer></script>
+
+</body>
+</html>

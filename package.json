@@ -1,0 +1,30 @@
+{
+  "name": "restaurant-voice-ai",
+  "version": "1.0.0",
+  "description": "نظام طلب صوتي ذكي لمطعم مع مساعد ذكي - مشروع تخرج",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "restaurant",
+    "voice-order",
+    "ai",
+    "ollama",
+    "arabic",
+    "mysql"
+  ],
+  "author": "Ahmad",
+  "license": "MIT",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "google-auth-library": "^11.3.2",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.11.3",
+    "sweetalert2": "^11.26.25"
+  }
+}

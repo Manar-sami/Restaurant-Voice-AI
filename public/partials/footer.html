@@ -1,0 +1,128 @@
+<footer class="footer">
+ <div class="footer-container">
+      
+      <!-- العمود الأول: معلومات المطعم -->
+      <div class="footer-col">
+        <span class="sub-title">AL SHAM RESTAURANT</span>
+        <h2 class="brand-title">مطعم الشام</h2>
+        <p class="description">
+          وجهة استثنائية تمزج بين أرقى فنون الطهي الكلاسيكي وذكاء التجربة المستقبلية، لنقدم لروادنا رحلة حسية مفعمة بالفخامة والتفرد.
+        </p>
+        <div class="social-icons">
+          <a href="#" class="icon-btn"><i class="fa-solid fa-globe"></i></a>
+          <a href="#" class="icon-btn"><i class="fa-solid fa-hashtag"></i></a>
+          <a href="#" class="icon-btn"><i class="fa-solid fa-camera"></i></a>
+        </div>
+      </div>
+
+      <!-- العمود الثاني: روابط سريعة -->
+      <div class="footer-col">
+        <h3 class="col-title">روابط سريعة</h3>
+        <ul class="footer-links">
+          <li><a href="/menu">قائمة الطعام</a></li>
+          <li><a href="#">الحجوزات الخاصة</a></li>
+          <li><a href="/voice">تجربة الصوت الذكية</a></li>
+          <li><a href="#">خدمة التوصيل الراقية</a></li>
+        </ul>
+      </div>
+
+      <!-- العمود الثالث: أوقات العمل -->
+      <div class="footer-col">
+        <h3 class="col-title">أوقات العمل</h3>
+        <div class="work-hours">
+          <p class="time">
+            <i class="fa-regular fa-clock"></i>
+            يومياً من 1:00 م حتى 1:30 ص
+          </p>
+          <p class="note">خدمة المساعد الصوتي والحجوزات متاحة على مدار الساعة لخدمتكم.</p>
+        </div>
+      </div>
+
+      <!-- العمود الرابع: وسائل الدفع -->
+      <div class="footer-col">
+        <h3 class="col-title">وسائل الدفع المعتمدة</h3>
+        <div class="payment-badges">
+          <span class="badge">Visa</span>
+          <span class="badge">mada</span>
+          <span class="badge">Apple Pay</span>
+          <span class="badge full-width">Mastercard</span>
+        </div>
+        <p class="security-text">نضمن أعلى معايير الخصوصية والأمان المالي لكافة تعاملاتكم.</p>
+      </div>
+
+    </div>
+
+    <!-- شريط الحقوق السفلي -->
+    <div class="footer-bottom">
+      <div class="bottom-container">
+        <div class="copyright">
+          © 2025 مطعم الشام فاخر - تجربة الطهي الفاخر والذكاء الاصطناعي. جميع الحقوق محفوظة.
+        </div>
+        <div class="bottom-links-group">
+          <div class="legal-links">
+            <a href="/privacy">سياسة الخصوصية</a>
+            <a href="/terms">الشروط والأحكام</a>
+          </div>
+         
+        </div>
+      </div>
+    </div>
+
+
+
+</footer>
+
+
+
+    <!-- 🤖 المساعد العائم -->
+<button id="supportFab" class="support-fab" title="اسأل شامي">
+    <i class="fa-solid fa-robot"></i>
+</button>
+<div id="supportPanel" class="support-panel hidden">
+  <div class="support-header">
+    <div class="support-header-info">
+      <div class="support-avatar">🤖</div>
+      <div>
+        <div class="support-title">شامي — مساعد المعلومات</div>
+        <div class="support-subtitle" id="supportStatus">متصل</div>
+      </div>
+    </div>
+    <div class="support-header-actions">
+      <button id="supportFullscreen" class="support-icon-btn" title="ملء الشاشة">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+          <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+        </svg>
+      </button>
+      <button id="supportClose" class="support-icon-btn" title="إغلاق">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+          <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="supportMessages" class="support-messages">
+    <div class="support-msg bot">
+      <div class="support-msg-avatar">🤖</div>
+      <div class="support-msg-bubble">
+        <span>أهلاً وسهلاً! 👋<br>أنا شامي، بقدر أساعدك بأي سؤال عن المطعم أو الأكل. اسألني عن الأسعار، المكونات، التوصيل، أو حتى اقتراحات!</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="supportQuick" class="support-quick">
+    <button class="support-quick-btn" data-q="شو اسم المطعم وعنوانه؟">📍 المطعم</button>
+    <button class="support-quick-btn" data-q="كم مدة التوصيل؟">⏱️ التوصيل</button>
+    <button class="support-quick-btn" data-q="شو بتنصحني آكل؟">🍔 اقتراحات</button>
+    <button class="support-quick-btn" data-q="شو عندكم نباتي؟">🌱 نباتي</button>
+  </div>
+
+  <div class="support-input-area">
+    <input id="supportInput" type="text" placeholder="اكتب سؤالك هنا..." />
+    <button id="supportSend" class="support-send-btn" title="إرسال">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+      </svg>
+    </button>
+  </div>
+</div>

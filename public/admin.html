@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة التحكم — مطعم الشام</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+<section id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <h1>🍽️ لوحة التحكم</h1>
+    <p>سجّل دخولك للمتابعة</p>
+    <input id="email" type="email" placeholder="البريد الإلكتروني" autocomplete="username" />
+    <input id="password" type="password" placeholder="كلمة المرور" autocomplete="current-password" />
+    <button id="loginBtn">دخول</button>
+    <div id="loginError" class="error hidden"></div>
+  </div>
+</section>
+
+<section id="dashboard" class="dashboard hidden">
+  <aside class="sidebar">
+    <h2>🍽️ لوحة الإدارة</h2>
+    <nav>
+      <button class="tab-btn active" data-tab="orders">
+        📋 الطلبات <span id="newOrdersBadge" class="badge hidden">0</span>
+      </button>
+      <button class="tab-btn" data-tab="categories">🗂️ الفئات</button>
+      <button class="tab-btn" data-tab="menu">🍔 الأصناف</button>
+      <button class="tab-btn" data-tab="knowledge">📚 معلومات وFAQ</button>
+
+<button class="tab-btn" data-tab="messages">
+    ✉️ رسائل التواصل
+    <span id="newMessagesBadge" class="badge hidden">0</span>
+</button>
+      <button class="tab-btn" data-tab="settings">⚙️ الإعدادات</button>
+      <button class="tab-btn" data-tab="scan">📷 مسح منيو</button>
+    </nav>
+    <button id="logoutBtn" class="logout">🚪 خروج</button>
+  </aside>
+
+  <main class="content">
+
+    <!-- الطلبات -->
+    <div id="tab-orders" class="tab active">
+      <div class="tab-header">
+        <h2>الطلبات الواردة</h2>
+        <div class="header-actions">
+          <select id="filterStatus">
+            <option value="">كل الطلبات</option>
+            <option value="جديد">جديد</option>
+            <option value="قيد التحضير">قيد التحضير</option>
+            <option value="مكتمل">مكتمل</option>
+            <option value="ملغي">ملغي</option>
+          </select>
+          <button id="soundToggle" class="ghost small">🔔 الصوت: ON</button>
+        </div>
+      </div>
+      <div id="ordersList" class="orders-list"></div>
+    </div>
+
+    <!-- الفئات -->
+    <div id="tab-categories" class="tab">
+      <div class="tab-header">
+        <h2>إدارة الفئات</h2>
+        <button id="addCatBtn" class="primary">+ إضافة فئة</button>
+      </div>
+      <p class="tab-desc">رتّب الفئات وحدّد خلفيتها لون أو صورة. الرقم الأصغر يظهر أولاً.</p>
+      <div id="categoriesList" class="categories-list"></div>
+    </div>
+
+    <!-- الأصناف -->
+    <div id="tab-menu" class="tab">
+      <div class="tab-header">
+        <h2>إدارة الأصناف</h2>
+        <button id="addItemBtn" class="primary">+ إضافة صنف</button>
+      </div>
+      <div id="menuTable" class="menu-table"></div>
+    </div>
+
+    <!-- المعرفة / FAQ -->
+    <div id="tab-knowledge" class="tab">
+      <div class="tab-header">
+        <h2>إدارة المعلومات (FAQ)</h2>
+        <button id="addKnowledgeBtn" class="primary">+ إضافة معلومة</button>
+      </div>
+      <p class="tab-desc">
+        هذه المعلومات يستخدمها المساعد العائم للإجابة على أسئلة العملاء.
+        كل معلومة تضيفها، شامي يتعلمها فوراً.
+      </p>
+      <div id="knowledgeList" class="knowledge-list"></div>
+    </div>
+
+    <!-- الإعدادات -->
+    <div id="tab-settings" class="tab">
+      <h2>إعدادات الموقع</h2>
+      <form id="settingsForm" class="settings-form">
+        <label>اسم المطعم <input name="restaurantName" /></label>
+        <label>الشعار النصي <input name="tagline" /></label>
+        <label>الهاتف <input name="phone" /></label>
+        <label>العنوان <input name="address" /></label>
+        <label>ساعات العمل <input name="hours" /></label>
+        <label>العملة <input name="currency" /></label>
+        <label>نبذة <textarea name="about" rows="3"></textarea></label>
+        <label>رابط الشعار <input name="logo" /></label>
+
+        <h3 style="margin-top:16px;color:#8b6508">معلومات التوصيل</h3>
+        <label>مدة التوصيل <input name="deliveryTime" placeholder="30-45 دقيقة" /></label>
+        <label>رسوم التوصيل <input name="deliveryFee" placeholder="10" /></label>
+        <label>الحد الأدنى للطلب <input name="minOrder" placeholder="30" /></label>
+        <label>مناطق التوصيل <input name="deliveryAreas" placeholder="رام الله، البيرة..." /></label>
+        <label>طرق الدفع <input name="paymentMethods" placeholder="نقداً، بطاقة..." /></label>
+        <label>الفروع <input name="branches" placeholder="فرع رئيسي - رام الله" /></label>
+
+        <button type="submit" class="primary">حفظ التعديلات</button>
+      </form>
+    </div>
+
+ <!-- الرسائل -->
+<div id="tab-messages" class="tab">
+    <div class="tab-header">
+        <h2>رسائل العملاء</h2>
+        <div class="header-actions">
+            <select id="messagesFilter">
+                <option value="">كل الرسائل</option>
+                <option value="new">جديدة</option>
+                <option value="read">مقروءة</option>
+                <option value="replied">تم الرد عليها</option>
+            </select>
+            <button id="refreshMessagesBtn" class="ghost small">
+                <i class="fa-solid fa-rotate"></i>
+                تحديث
+            </button>
+        </div>
+    </div>
+
+    <div id="messagesList" class="messages-list"></div>
+</div>
+
+
+    <!-- مسح صورة منيو -->
+    <div id="tab-scan" class="tab">
+      <h2>مسح صورة منيو (Llava)</h2>
+      <p class="tab-desc">ارفع صورة منيو مكتوب، ورح نستخرج الأصناف تلقائياً.</p>
+      <input type="file" id="scanInput" accept="image/*" />
+      <button id="scanBtn" class="primary">🔍 تحليل الصورة</button>
+      <div id="scanResult"></div>
+    </div>
+
+  </main>
+</section>
+
+<!-- Modal: صنف -->
+<div id="itemModal" class="modal hidden">
+  <div class="modal-card">
+    <h3 id="modalTitle">إضافة صنف</h3>
+
+    <label>الاسم *
+      <input id="itemName" />
+    </label>
+
+    <label>السعر *
+      <input id="itemPrice" type="number" min="0" step="0.5" />
+    </label>
+
+    <label>الفئة *
+      <select id="itemCategory"></select>
+    </label>
+
+    <label>الوصف (اختياري)
+      <textarea id="itemDesc" rows="2"></textarea>
+    </label>
+
+    <label>الصورة (اختياري)
+      <input id="itemImage" type="file" accept="image/*" />
+    </label>
+
+    <label>الأنواع (سطر لكل نوع — الصيغة: الاسم | فرق السعر)
+      <textarea id="itemVariants" rows="3" placeholder="صغير | -8&#10;وسط | 0&#10;كبير | 12"></textarea>
+    </label>
+
+    <label>الإضافات (سطر لكل إضافة — الصيغة: الاسم | السعر)
+      <textarea id="itemModifiers" rows="2" placeholder="جبنة إضافية | 3&#10;بصل | 0"></textarea>
+    </label>
+
+    <label>الحساسيات (نص حر)
+      <input id="itemAllergens" placeholder="جلوتين، حليب..." />
+    </label>
+
+    <div class="checkbox-row">
+      <label class="checkbox"><input id="itemIsSpicy" type="checkbox" /> حار</label>
+      <label class="checkbox"><input id="itemIsVegetarian" type="checkbox" /> نباتي</label>
+      <label class="checkbox"><input id="itemAvailable" type="checkbox" checked /> متوفر</label>
+    </div>
+
+    <label>الترتيب داخل الفئة (0 يظهر أولاً)
+      <input id="itemSort" type="number" value="0" />
+    </label>
+
+    <div class="modal-actions">
+      <button id="cancelModal" class="ghost">إلغاء</button>
+      <button id="saveItem" class="primary">حفظ</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: فئة -->
+<div id="catModal" class="modal hidden">
+  <div class="modal-card">
+    <h3 id="catModalTitle">إضافة فئة</h3>
+
+    <label>اسم الفئة *
+      <input id="catName" placeholder="مثال: بيتزا، مشروبات..." />
+    </label>
+
+    <label>الوصف (اختياري)
+      <textarea id="catDesc" rows="2"></textarea>
+    </label>
+
+    <label>لون خلفية الهيدر
+      <input id="catBgColor" type="color" value="#b8860b" />
+    </label>
+
+    <label>صورة خلفية الهيدر (اختياري)
+      <input id="catBgImage" type="file" accept="image/*" />
+      <input type="hidden" id="catBgImageUrl" />
+    </label>
+
+    <label>ترتيب الفئة (0 يظهر أولاً)
+      <input id="catSort" type="number" value="0" />
+    </label>
+
+    <div class="modal-actions">
+      <button id="cancelCatModal" class="ghost">إلغاء</button>
+      <button id="saveCat" class="primary">حفظ</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Knowledge -->
+<div id="knowledgeModal" class="modal hidden">
+  <div class="modal-card">
+    <h3 id="knowledgeModalTitle">إضافة معلومة</h3>
+
+    <label>السؤال (اختياري)
+      <input id="knQuestion" placeholder="مثال: كم مدة التوصيل؟" />
+    </label>
+
+    <label>الجواب *
+      <textarea id="knAnswer" rows="4"></textarea>
+    </label>
+
+    <label>التصنيف
+      <input id="knCategory" list="knCatList" placeholder="عام" />
+      <datalist id="knCatList">
+        <option value="عام">
+        <option value="توصيل">
+        <option value="دفع">
+        <option value="عروض">
+        <option value="سياسات">
+      </datalist>
+    </label>
+
+    <label>الترتيب
+      <input id="knSort" type="number" value="0" />
+    </label>
+
+    <div class="modal-actions">
+      <button id="cancelKnModal" class="ghost">إلغاء</button>
+      <button id="saveKn" class="primary">حفظ</button>
+    </div>
+  </div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

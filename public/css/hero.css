@@ -1,0 +1,312 @@
+
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 0 60px;
+    background-color: #070707;
+}
+
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url("../images/hero.png") center/cover no-repeat;
+    filter: brightness(0.22) contrast(1.1);
+    z-index: 1;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(12, 12, 12, 0.4) 0%, rgba(7, 7, 7, 0.95) 100%);
+    z-index: 2;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(30, 30, 30, 0.6);
+    border: 1px solid rgba(229, 184, 110, 0.3);
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    color: #d1d1d1;
+    margin-bottom: 25px;
+    backdrop-filter: blur(5px);
+}
+
+.gold-icon {
+    color: var(--gold-color);
+    font-size: 11px;
+}
+
+
+.hero-title {
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1.35;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+.gold-text {
+    color: var(--gold-color);
+    background: linear-gradient(180deg, #f5d799 0%, #c99a43 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+
+.hero-description {
+    font-size: 16px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    max-width: 780px;
+    margin-bottom: 45px;
+    font-weight: 300;
+}
+
+.voice-assistant-container {
+    margin-bottom: 40px;
+}
+
+.voice-circle {
+    width: 110px;
+    height: 110px;
+    background: radial-gradient(circle, #383121 0%, #171510 100%);
+    border: 1px solid rgba(229, 184, 110, 0.4);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.voice-circle:hover {
+    transform: scale(1.05);
+}
+
+.sound-waves {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 30px;
+}
+
+.sound-waves span {
+    display: block !important;
+    width: 4px !important;
+    background-color: var(--gold-color, #dfb260) !important;
+    border-radius: 4px;
+    animation: wave 1.2s infinite ease-in-out;
+}
+
+.sound-waves span:nth-child(1) { height: 10px; animation-delay: 0.1s; }
+.sound-waves span:nth-child(2) { height: 18px; animation-delay: 0.3s; }
+.sound-waves span:nth-child(3) { height: 28px; animation-delay: 0.2s; }
+.sound-waves span:nth-child(4) { height: 18px; animation-delay: 0.4s; }
+.sound-waves span:nth-child(5) { height: 10px; animation-delay: 0.15s; }
+.voice-text {
+    font-size: 11px;
+    color: #cccccc;
+    letter-spacing: 0.5px;
+}
+
+
+.pulse-glow::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: rgba(229, 184, 110, 0.2);
+    box-shadow: 0 0 35px rgba(229, 184, 110, 0.5);
+    z-index: -1;
+    animation: pulse 2s infinite ease-out;
+}
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 60px;
+    width: 100%;
+}
+
+.btn {
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: none;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.btn-gold {
+    background: linear-gradient(135deg, #e7be74 0%, #ca9e4a 100%);
+    color: #0c0c0c;
+    box-shadow: 0 4px 20px rgba(229, 184, 110, 0.25);
+}
+
+.btn-gold:hover {
+    background: linear-gradient(135deg, #f2c97f 0%, #d6aa53 100%);
+    box-shadow: 0 6px 25px rgba(229, 184, 110, 0.4);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background-color: #2A2A2C;
+    color: #dddddd;
+    backdrop-filter: blur(5px);
+}
+
+.btn-outline:hover {
+    background-color: rgba(40, 40, 40, 0.8);
+    border-color: var(--gold-color);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    width: 100%;
+    max-width: 1050px;
+}
+
+.stat-card {
+    background: #1B1B1D;
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 22px 15px;
+    text-align: start;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    
+}
+
+.stat-title {
+    color: #EBC166;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.stat-desc {
+    color: #D1C5B2;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+
+
+@keyframes wave {
+    0%, 100% { height: 8px; }
+    50% { height: 28px; }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(0.95);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1.4);
+        opacity: 0;
+    }
+}
+
+
+.fade-in-down {
+    opacity: 0;
+    transform: translateY(-20px);
+    animation: fadeInAnim 0.8s forwards ease-out 0.2s;
+}
+
+.fade-in {
+    opacity: 0;
+    animation: fadeInAnim 0.8s forwards ease-out 0.4s;
+}
+
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInAnim 0.8s forwards ease-out 0.6s;
+}
+
+@keyframes fadeInAnim {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+@media (max-width: 992px) {
+    .hero-title {
+        font-size: 38px;
+    }
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .hero-title {
+        font-size: 28px;
+    }
+    .hero-description {
+        font-size: 14px;
+        padding: 0 10px;
+    }
+    .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}

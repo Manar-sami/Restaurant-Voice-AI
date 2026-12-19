@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>مطعم الشام — إتمام الطلب</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="./images/alshaam.png">
+    <link rel="stylesheet" href="../css/checkout.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+    <div id="header"></div>
+
+    <main class="checkout-page">
+
+        <section class="checkout-hero">
+            <span class="checkout-eyebrow">مطعم الشام</span>
+
+            <h1>إتمام <span>الطلب</span></h1>
+
+            <p>
+                بقيت خطوة واحدة فقط، أدخل بياناتك لتصلك أشهى أطباقنا.
+            </p>
+
+            <div class="checkout-progress">
+                <div class="progress-step completed">
+                    <span><i class="fa-solid fa-check"></i></span>
+                    <p>السلة</p>
+                </div>
+
+                <div class="progress-line active"></div>
+
+                <div class="progress-step active">
+                    <span>2</span>
+                    <p>بيانات الطلب</p>
+                </div>
+
+                <div class="progress-line"></div>
+
+                <div class="progress-step">
+                    <span>3</span>
+                    <p>تأكيد الطلب</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="checkout-container">
+
+            <div class="checkout-form-section">
+
+                <form id="checkoutForm">
+
+                    <div class="checkout-card">
+
+                        <div class="checkout-card-title">
+                            <span class="checkout-icon">
+                                <i class="fa-solid fa-user"></i>
+                            </span>
+
+                            <div>
+                                <h2>معلومات العميل</h2>
+                                <p>أدخل معلومات التواصل الخاصة بك</p>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="customerName">الاسم الكامل</label>
+                                <input
+                                    type="text"
+                                    id="customerName"
+                                    name="customerName"
+                                    placeholder="أدخل اسمك الكامل"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="customerPhone">رقم الهاتف</label>
+                                <input
+                                    type="tel"
+                                    id="customerPhone"
+                                    name="customerPhone"
+                                    placeholder="0567000000"
+                                    maxlength="10"
+                                    dir="ltr"
+                                    required
+                                >
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="checkout-card">
+
+                        <div class="checkout-card-title">
+                            <span class="checkout-icon">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </span>
+
+                            <div>
+                                <h2>عنوان التوصيل</h2>
+                                <p>حدد المكان الذي ترغب باستلام طلبك فيه</p>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="deliveryArea">منطقة التوصيل</label>
+                            <select id="deliveryArea" name="deliveryArea" required>
+                                <option value="">اختر المنطقة</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="deliveryAddress">العنوان بالتفصيل</label>
+                            <textarea
+                                id="deliveryAddress"
+                                name="deliveryAddress"
+                                rows="3"
+                                placeholder="اسم الشارع، الحي، أقرب معلم..."
+                                required
+                            ></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="checkout-card">
+
+                        <div class="checkout-card-title">
+                            <span class="checkout-icon">
+                                <i class="fa-solid fa-clipboard-list"></i>
+                            </span>
+
+                            <div>
+                                <h2>ملاحظات إضافية</h2>
+                                <p>هل لديك أي تعليمات خاصة بطلبك؟</p>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="orderNotes">ملاحظات الطلب (اختياري)</label>
+                            <textarea
+                                id="orderNotes"
+                                name="orderNotes"
+                                rows="3"
+                                placeholder="اكتب أي ملاحظات ترغب بإضافتها..."
+                            ></textarea>
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <aside class="checkout-summary">
+
+                <div class="checkout-summary-header">
+                    <i class="fa-solid fa-receipt"></i>
+                    <h2>ملخص طلبك</h2>
+                </div>
+
+                <div id="checkoutItems">
+
+                    <div class="checkout-loading">
+                        <i class="fa-solid fa-spinner fa-spin"></i>
+                        <p>جاري تحميل تفاصيل الطلب...</p>
+                    </div>
+
+                </div>
+
+                <div class="checkout-summary-details">
+
+                    <div class="checkout-summary-row">
+                        <span>عدد المنتجات</span>
+                        <span id="checkoutCount">0</span>
+                    </div>
+
+                    <div class="checkout-summary-row">
+                        <span>المجموع الفرعي</span>
+                        <span id="checkoutSubtotal">0 شيكل</span>
+                    </div>
+
+                    <div class="checkout-summary-row">
+                        <span>رسوم التوصيل</span>
+                        <span id="checkoutDeliveryFee">0 شيكل</span>
+                    </div>
+
+                    <div class="checkout-summary-divider"></div>
+
+                    <div class="checkout-total">
+                        <span>الإجمالي النهائي</span>
+                        <span id="checkoutTotal">0 شيكل</span>
+                    </div>
+
+                </div>
+
+                <button type="submit" form="checkoutForm" id="confirmOrderBtn" disabled>
+                    تأكيد وإرسال الطلب
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+
+                <a href="/cart" class="back-to-cart">
+                    <i class="fa-solid fa-arrow-right"></i>
+                    العودة إلى السلة
+                </a>
+
+                <div class="checkout-security">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>نحرص على حماية معلوماتك وخصوصيتك</span>
+                </div>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../js/partials.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../js/checkout.js"></script>
+
+</body>
+</html>

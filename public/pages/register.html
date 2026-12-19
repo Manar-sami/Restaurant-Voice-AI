@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>مطعم الشام — إنشاء حساب جديد</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="icon" type="image/png" href="./images/alshaam.png">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap"
+    rel="stylesheet"
+  />
+
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+  />
+
+
+  <link rel="stylesheet" href="../css/register.css" />
+</head>
+
+<body>
+
+  <!-- Header -->
+  <div id="header"></div>
+
+  <main>
+    <section class="auth-section">
+
+      <div class="auth-container">
+
+
+        <div class="auth-card form-side">
+
+          <div class="concierge-tag">
+            <i class="fa-solid fa-lock"></i>
+            <span>تسجيل آمن ومحمي</span>
+          </div>
+
+          <div class="form-header">
+
+            <span class="sub-title">
+              <i class="fa-solid fa-crown"></i>
+              عائلة الشام
+            </span>
+
+            <h2 class="main-title">إنشاء حساب جديد</h2>
+
+            <p>
+              أنشئ حسابك وانضم إلينا للاستمتاع بتجربة المطبخ الشامي الأصيل.
+            </p>
+
+          </div>
+
+          <form class="auth-form" id="registerForm">
+
+            <!-- Full Name -->
+            <div class="input-group">
+
+              <label for="nameInput">الاسم الكامل</label>
+
+              <div class="password-input-wrapper">
+
+                <input
+                  type="text"
+                  id="nameInput"
+                  name="name"
+                  placeholder="أدخل اسمك الكامل"
+                  autocomplete="name"
+                  required
+                />
+
+                <i class="fa-regular fa-user" style="color: #8f9296;"></i>
+
+              </div>
+
+              <small class="field-error" id="nameError"></small>
+
+            </div>
+
+            <!-- Phone and Email -->
+            <div
+              class="form-row"
+              style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;"
+            >
+
+              <!-- Phone -->
+              <div class="input-group">
+
+                <label for="phoneInput">رقم الهاتف</label>
+
+                <div class="phone-input-wrapper">
+
+                  <input
+                    type="tel"
+                    id="phoneInput"
+                    name="phone"
+                    placeholder="0567000000"
+                    dir="ltr"
+                    class="phone-input"
+                    autocomplete="tel"
+                    inputmode="numeric"
+                    maxlength="10"
+                    required
+                  />
+
+                </div>
+
+                <small class="field-error" id="phoneError"></small>
+
+              </div>
+
+              <!-- Email -->
+              <div class="input-group">
+
+                <label for="emailInput">
+                  البريد الإلكتروني
+                  <span>(اختياري)</span>
+                </label>
+
+                <div class="password-input-wrapper">
+
+                  <input
+                    type="email"
+                    id="emailInput"
+                    name="email"
+                    placeholder="name@example.com"
+                    dir="ltr"
+                    autocomplete="email"
+                  />
+
+                  <i class="fa-regular fa-envelope" style="color: #8f9296;"></i>
+
+                </div>
+
+                <small class="field-error" id="emailError"></small>
+
+              </div>
+
+            </div>
+
+     
+            <div
+              class="form-row"
+              style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;"
+            >
+
+              <!-- Password -->
+              <div class="input-group">
+
+                <label for="passwordInput">كلمة المرور</label>
+
+                <div class="password-input-wrapper">
+
+                  <input
+                    type="password"
+                    id="passwordInput"
+                    name="password"
+                    placeholder="8 أحرف على الأقل"
+                    autocomplete="new-password"
+                    minlength="8"
+                    required
+                  />
+
+                  <i
+                    class="fa-regular fa-eye toggle-password"
+                    id="togglePassword1"
+                    role="button"
+                    tabindex="0"
+                    aria-label="إظهار كلمة المرور"
+                  ></i>
+
+                </div>
+
+                <small class="field-error" id="passwordError"></small>
+
+              </div>
+
+              <!-- Confirm Password -->
+              <div class="input-group">
+
+                <label for="confirmPasswordInput">تأكيد كلمة المرور</label>
+
+                <div class="password-input-wrapper">
+
+                  <input
+                    type="password"
+                    id="confirmPasswordInput"
+                    name="confirmPassword"
+                    placeholder="أعد إدخال كلمة المرور"
+                    autocomplete="new-password"
+                    minlength="8"
+                    required
+                  />
+
+                  <i
+                    class="fa-regular fa-eye toggle-password"
+                    id="togglePassword2"
+                    role="button"
+                    tabindex="0"
+                    aria-label="إظهار كلمة المرور"
+                  ></i>
+
+                </div>
+
+                <small class="field-error" id="confirmPasswordError"></small>
+
+              </div>
+
+            </div>
+
+      
+            <div class="form-options">
+
+              <label class="remember-me">
+
+                <input
+                  type="checkbox"
+                  id="termsCheck"
+                  name="terms"
+                  required
+                />
+
+                <span class="checkmark"></span>
+
+                أوافق على الشروط والأحكام وسياسة الخصوصية
+
+              </label>
+
+            </div>
+
+          
+            <button type="submit" class="btn-submit">
+
+              إنشاء الحساب
+
+              <i class="fa-solid fa-arrow-left"></i>
+
+            </button>
+
+           
+            <div class="form-footer">
+
+              <span>
+               
+                <a href="/login">تسجيل الدخول</a>
+              </span>
+
+              <span class="security-note">
+                <i class="fa-solid fa-shield-halved"></i>
+                بياناتك محمية ويتم التحقق منها بأمان
+              </span>
+
+            </div>
+
+          </form>
+
+        </div>
+
+    
+        <div class="auth-card info-side">
+
+          <div class="info-overlay"></div>
+
+          <div class="info-content">
+
+            <div>
+
+              <div class="vip-badge">
+
+                <i class="fa-solid fa-crown"></i>
+
+                بوابة الضيافة
+
+              </div>
+
+              <h1 class="info-title">
+                أهلاً بكم في مجتمع الشام
+              </h1>
+
+              <p class="info-desc">
+                انضم إلينا واكتشف أطباق المطبخ الشامي الأصيل،
+                واستمتع بتجربة طلب سهلة ومميزة من خلال الموقع
+                أو المساعد الصوتي الذكي.
+              </p>
+
+            </div>
+
+         
+            <div class="features-box">
+
+   
+              <div class="feature-item">
+
+                <div class="feature-icon">
+                  <i class="fa-solid fa-microphone"></i>
+                </div>
+
+                <div class="feature-text">
+
+                  <h3>الطلب الصوتي الذكي</h3>
+
+                  <p>
+                    اطلب وجباتك بسهولة باستخدام صوتك عبر المساعد الصوتي.
+                  </p>
+
+                </div>
+
+              </div>
+
+              
+              <div class="feature-item">
+
+                <div class="feature-icon">
+                  <i class="fa-solid fa-utensils"></i>
+                </div>
+
+                <div class="feature-text">
+
+                  <h3>أطباق شامية أصيلة</h3>
+
+                  <p>
+                    اكتشف قائمة الطعام واستمتع بنكهات المطبخ الشامي.
+                  </p>
+
+                </div>
+
+              </div>
+
+              
+              <div class="feature-item">
+
+                <div class="feature-icon">
+                  <i class="fa-solid fa-cart-shopping"></i>
+                </div>
+
+                <div class="feature-text">
+
+                  <h3>تجربة طلب سهلة</h3>
+
+                  <p>
+                    جهّز طلباتك بسهولة وتابع تجربتك من خلال حسابك.
+                  </p>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          
+            <div class="info-footer">
+
+              <span>مطعم الشام</span>
+
+              <span>
+                <i class="fa-solid fa-lock"></i>
+                تجربة آمنة
+              </span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+  </main>
+
+  <div id="footer"></div>
+
+  
+  <script src="../js/partials.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../js/register.js"></script>
+
+</body>
+
+</html>
