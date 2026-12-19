@@ -100,11 +100,15 @@ app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'public/index.html'
 let pool;
 
 async function connectDatabase() {
+   const dbSSL = process.env.DB_HOST?.includes('enzonic.com')
+    ? {}
+    : undefined;
   const conn = await mysql.createConnection({
     host: process.env.DB_HOST || 'localhost',
     port: parseInt(process.env.DB_PORT) || 3306,
     user: process.env.DB_USER || 'root',
     password: process.env.DB_PASSWORD || '',
+        ssl: dbSSL,
     charset: 'utf8mb4',
   });
   await conn.query(
@@ -118,6 +122,7 @@ async function connectDatabase() {
     port: parseInt(process.env.DB_PORT) || 3306,
     user: process.env.DB_USER || 'root',
     password: process.env.DB_PASSWORD || '',
+        ssl: dbSSL,
     database: DB_NAME,
     waitForConnections: true,
     connectionLimit: 10,
@@ -306,7 +311,7 @@ async function connectDatabase() {
   console.log('   ✅ الجداول جاهزة');
   await seedData();
 }
-
+  
 async function safeAlter(table, column, sql) {
   try {
     await pool.query(sql);
